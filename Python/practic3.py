@@ -89,6 +89,37 @@ def missingnum(arr):
         if hash[j] == 0:
             return j
     return -1
-
-
-    
+def numappearonce(arr):
+    for i in arr:
+        num=i
+        count=0
+        for j in arr:
+            if j == num:
+                count+=1
+        if count == 1:
+            return num
+arr = [23,23,22,22,21]
+print(numappearonce(arr))
+def numappearonce2(arr):
+    x=max(arr)
+    hash = [0] * (x+1)
+    for i in arr:
+        hash[i]+=1
+    for i in range(len(hash)):
+        if hash[i] == 1:
+            return i
+def subarray(arr,k):
+    n = len(arr)
+    maxlen = 0
+    left = 0
+    right = 0
+    sum = arr[0]
+    while right < n:
+        while left <= right and sum > k:
+            sum -= arr[left]
+            left += 1
+        if sum == k:
+            maxlen = max(maxlen,right-left+1)
+        right += 1
+        if right < n:
+            sum += arr[right]
