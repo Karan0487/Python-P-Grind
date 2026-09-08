@@ -123,3 +123,62 @@ def subarray(arr,k):
         right += 1
         if right < n:
             sum += arr[right]
+    return maxlen
+def subarraynegative(arr,k):
+    n = len(arr)
+    hm = {}
+    sum = 0
+    maxlen = 0
+    for i in range(n):
+        sum = arr[i]
+        if k-sum == 0:
+            maxlen = i+1
+        else:
+            if sum-k in hm:
+                maxlen = max(maxlen,i-hm[sum-k])
+            else:
+                hm[sum]=i
+    return maxlen
+arr = [23,34,-11,-12]
+def twosum(arr,sum):
+    hm = {}
+    target = sum
+    for i in range(len(arr)):
+        if target-arr[i] in hm:
+            return hm[target-arr[i]] , i
+        hm[arr[i]]=i
+    return -1
+def zeroonetwo(arr):
+    low,mid,high=0,0,len(arr)-1
+    while mid <= high:
+        if arr[mid]==0:
+            arr[low],arr[mid]=arr[low],arr[mid]
+            low +=1
+            mid +=1
+        elif arr[mid] == 1:
+            mid +=1
+        else:
+            arr[mid],arr[high]=arr[high],arr[mid]
+            high -=1
+def permutation(arr):
+    if len(arr)==0:
+        yield []
+    for i in range(len(arr)):
+        firstel = arr[i]
+        remaining = arr[:i] + arr[i+1:]
+        for p in permutation(remaining):
+            yield [firstel] + p
+def leader(arr):
+    leaders = []
+    cache = []
+    maxm = arr[-1]
+    leaders.append(arr[len(arr)-1])
+    for i in range(len(arr)-2,-1,-1):
+        if arr[i]>maxm:
+            leaders.append(arr[i])
+            maxm = arr[i]
+    leaders.reverse()
+    return leaders
+nums = [10, 22, 12, 3, 0, 6]
+print(leader(nums))
+        
